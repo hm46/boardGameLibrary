@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "name": "Cosmic Encounter",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPeOftg6vQzSLk-votlmuno4tHIWv5zJ8ZHg3wB3wtMRv2an8J1m28CCEZr6XKEWqPHpM&usqp=CAU",
+    "minPlayers": 3,
+    "maxPlayers": 5,
+    "age": 12,
+    "duration": "long",
+    "difficulty": "medium",
+    "moods": [
+      "خيال علمي",
+      "تفاوض",
+      "استراتيجية",
+      "قدرات متنوعة"
+    ],
+    "description": "لعبة دبلوماسية وحرب مجرية يتحكم فيها كل لاعب بحضارة ذات قدرات خاصة ويحاول إنشاء مستعمرات في أنظمة النجوم الأخرى.",
+    "rules": "الهدف هو إنشاء خمس مستعمرات على كواكب اللاعبين الآخرين باستخدام التحالفات والتفاوض وقدرات الحضارات الخاصة.",
+    "videoLink": "https://youtu.be/hYDb2HZwfTg?si=rA1CqvSTWtlHX_Zj",
+    "guideLink": "",
+    "playLink": ""
+  },
+  {
+    "id": 2,
+    "name": "Wingspan | جناحيها",
+    "image": "https://m.media-amazon.com/images/I/61+m0HYftaL._AC_UF1000,1000_QL80_.jpg",
+    "minPlayers": 1,
+    "maxPlayers": 5,
+    "age": 10,
+    "duration": "medium",
+    "difficulty": "medium",
+    "moods": [
+      "بناء محرك",
+      "استراتيجية",
+      "طبيعة",
+      "لعب فردي"
+    ],
+    "description": "لعبة بناء محرك تعتمد على جمع بطاقات الطيور في مواطن مختلفة وتفعيل قدراتها لتحقيق أعلى نقاط.",
+    "rules": "يتناوب اللاعبون على اختيار واحدة من أربع إجراءات: لعب بطاقة طائر، وضع طعام، وضع بيض، أو سحب بطاقات طيور جديدة.",
+    "videoLink": "https://youtu.be/lgDgcLI2B0U?si=Wv2rpf7aKiaKQgNS",
+    "guideLink": "https://wingspan.rulepop.com/",
+    "playLink": "https://en.boardgamearena.com/gamepanel?game=wingspan"
+  },
+  {
+    "id": 3,
+    "name": "wingspan asia",
+    "image": "https://cf.geekdo-images.com/h1dRxq4lNMpuSUSGdgCmfA__opengraph/img/z2NO3uLbntEPiKxPyxGdQPwN-3Y=/0x0:3425x1798/fit-in/1200x630/filters:strip_icc()/pic7107431.jpg",
+    "minPlayers": 3,
+    "maxPlayers": 6,
+    "age": 10,
+    "duration": "medium",
+    "difficulty": "medium",
+    "moods": [
+      "بناء محرك",
+      "استراتيجية",
+      "طبيعة",
+      "لعب فردي"
+    ],
+    "description": "لعبة بناء محرك تعتمد على جمع بطاقات الطيور في مواطن مختلفة وتفعيل قدراتها لتحقيق أعلى نقاط.",
+    "rules": "يتناوب اللاعبون على اختيار واحدة من أربع إجراءات: لعب بطاقة طائر، وضع طعام، وضع بيض، أو سحب بطاقات طيور جديدة.",
+    "videoLink": "https://youtu.be/lgDgcLI2B0U?si=Wv2rpf7aKiaKQgNS",
+    "guideLink": "https://wingspan.rulepop.com/",
+    "playLink": "https://en.boardgamearena.com/gamepanel?game=wingspan"
+  }
+]

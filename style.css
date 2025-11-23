@@ -1,0 +1,643 @@
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --light-gray: #f0f2f5;
+    --dark-blue: #1a253c;
+    --card-bg: #ffffff;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-dark: rgba(0, 0, 0, 0.15);
+    --success-color: #28a745;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--light-gray);
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    text-align: right;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+header h1 {
+    font-weight: 700;
+    color: var(--dark-blue);
+}
+
+.controls {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+}
+
+#search-bar {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1rem;
+    font-family: 'Tajawal', sans-serif;
+    border-radius: 25px;
+    border: 1px solid #ddd;
+}
+
+#search-bar:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+/* زر اقتراح لعبة عشوائية */
+.random-game-btn {
+    margin-top: 15px;
+    background-color: var(--success-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-family: 'Tajawal', sans-serif;
+}
+
+.random-game-btn:hover {
+    background-color: #1e7e34;
+}
+
+.tag-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.tag-btn {
+    background-color: #eef2f7;
+    color: #555;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tag-btn:hover {
+    background-color: #dbe4f0;
+}
+
+.tag-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 700;
+}
+
+/* تخطيط رئيسي: شريط جانبي + شبكة */
+.main-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+}
+
+/* شبكة الألعاب */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+/* بطاقة اللعبة */
+.game-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px var(--shadow-light);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--shadow-dark);
+}
+
+.game-card-image-container {
+    position: relative;
+}
+
+.game-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+/* زر المشاركة فوق صورة اللعبة */
+.share-button {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.3s ease, background-color 0.2s ease;
+}
+
+.game-card:hover .share-button {
+    opacity: 1;
+}
+
+.share-button:hover {
+    background-color: var(--primary-color);
+}
+
+.game-card-title {
+    font-weight: 700;
+    padding: 15px;
+    text-align: center;
+}
+
+.game-card-tags {
+    padding: 0 15px 15px 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.card-tag {
+    background-color: #eef2f7;
+    color: #555;
+    font-size: 0.8em;
+    padding: 4px 10px;
+    border-radius: 15px;
+}
+
+/* المودال */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    transform: scale(1);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.hidden .modal-content {
+    transform: scale(0.9);
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #888;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: var(--dark-blue);
+}
+
+.game-stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.game-stats span {
+    background-color: #eef2f7;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.modal-content h3 {
+    border-bottom: 2px solid #eef2f7;
+    padding-bottom: 5px;
+    margin-top: 25px;
+    color: var(--dark-blue);
+}
+
+.modal-content p {
+    line-height: 1.7;
+}
+
+.modal-tags-container {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.modal-tag {
+    background-color: #eef2f7;
+    color: #555;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.9em;
+}
+
+/* أزرار المودال */
+.modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+    align-items: center;
+}
+
+.play-button {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.play-button:hover {
+    background-color: #0056b3;
+}
+
+.secondary-button {
+    display: inline-block;
+    background-color: #eef2f7;
+    color: var(--dark-blue);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-family: 'Tajawal', sans-serif;
+    border: 1px solid #dbe4f0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+}
+
+.secondary-button:hover {
+    background-color: #dbe4f0;
+    border-color: #c8d4e3;
+}
+
+.share-button-modal {
+    background-color: #eef2f7;
+    color: var(--dark-blue);
+    border: 1px solid #dbe4f0;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.share-button-modal:hover {
+    background-color: #dbe4f0;
+    border-color: #c8d4e3;
+}
+
+.share-button-modal.copied {
+    background-color: var(--success-color);
+    color: white;
+    border-color: var(--success-color);
+}
+
+.no-results {
+    text-align: center;
+    grid-column: 1 / -1;
+    color: #777;
+    font-size: 1.1rem;
+    margin-top: 30px;
+}
+
+/* زر فلترة (موبايل فقط) */
+.filter-toggle-btn {
+    display: none;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.filter-toggle-btn:hover {
+    background-color: #0056b3;
+}
+
+/* الشريط الجانبي للفلاتر - كمبيوتر */
+.filter-sidebar {
+    background-color: var(--card-bg);
+    border-right: 1px solid #ddd;
+    padding: 20px;
+    height: fit-content;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 0 10px var(--shadow-light);
+}
+
+.filter-sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--light-gray);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-sidebar-header h3 {
+    margin: 0;
+    color: var(--dark-blue);
+}
+
+.filter-close-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #888;
+}
+
+/* خلفية التعتيم للفلاتر في الموبايل */
+.filter-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    display: none;
+}
+
+.filter-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* مجموعات الفلاتر */
+.filter-group {
+    margin-bottom: 20px;
+}
+
+.filter-group label {
+    display: flex;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.filter-select {
+    width: 100%;
+    padding: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.reset-filters-btn {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px;
+    width: 100%;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.reset-filters-btn:hover {
+    background-color: #5a6268;
+}
+
+/* الترقيم */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 30px 0;
+    padding-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.pagination-btn {
+    background-color: #eef2f7;
+    color: #555;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pagination-btn:hover {
+    background-color: #dbe4f0;
+}
+
+.pagination-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.pagination-btn:disabled {
+    background-color: #f9f9f9;
+    color: #aaa;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* قسم الألعاب المشابهة */
+.similar-games-section {
+    margin-top: 25px;
+    border-top: 1px solid #eef2f7;
+    padding-top: 15px;
+}
+
+.similar-games-section h3 {
+    margin-top: 0;
+    font-size: 1rem;
+    color: var(--dark-blue);
+}
+
+.similar-games-description {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 5px 0 15px;
+    line-height: 1.6;
+}
+
+.similar-games-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.similar-game-btn {
+    width: 100%;
+    text-align: right;
+    background-color: #f7f9fc;
+    border: 1px solid #dbe4f0;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.similar-game-btn:hover {
+    background-color: #e5edf8;
+    border-color: #c3d2eb;
+    transform: translateY(-1px);
+}
+
+.similar-game-title {
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.similar-game-meta {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+/* موبايل */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    header {
+        margin-bottom: 20px;
+    }
+
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-toggle-btn {
+        display: flex;
+    }
+
+    .filter-sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 80%;
+        max-width: 320px;
+        height: 100vh;
+        max-height: 100vh;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 1002;
+        box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1);
+        display: block;
+    }
+
+    .filter-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .filter-close-btn {
+        display: block;
+    }
+
+    .filter-overlay {
+        display: block;
+    }
+}

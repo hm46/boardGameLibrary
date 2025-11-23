@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبتي الإلكترونية لألعاب الطاولة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>مكتبتي الإلكترونية لألعاب الطاولة</h1>
+        <p>مجموعة منسقة من ألعابي المفضلة. ابحث بالاسم أو قم بالتصفية باستخدام الوسوم.</p>
+
+        <div class="controls">
+            <!-- زر فتح الفلاتر في الموبايل -->
+            <button id="filter-toggle-btn" class="filter-toggle-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                     fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5zm-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5z"/>
+                </svg>
+                <span>فلترة</span>
+            </button>
+
+            <input type="search" id="search-bar" placeholder="ابحث عن لعبة...">
+        </div>
+
+        <!-- زر اقتراح لعبة عشوائية حسب الفلاتر الحالية -->
+        <button id="random-game-btn" class="random-game-btn">
+            🎲 اقترح لعبة
+        </button>
+
+        <!-- أزرار الوسوم -->
+        <div id="tag-filters" class="tag-filters"></div>
+    </header>
+
+    <!-- خلفية التعتيم لعرض الفلاتر على الموبايل -->
+    <div id="filter-overlay" class="filter-overlay hidden"></div>
+
+    <div class="main-layout">
+        <!-- الشريط الجانبي للفلاتر -->
+        <aside id="filter-sidebar" class="filter-sidebar">
+            <div class="filter-sidebar-header">
+                <h3>الفلاتر</h3>
+                <button id="filter-close-btn" class="filter-close-btn">&times;</button>
+            </div>
+            <div class="filter-sidebar-content">
+                <div class="filter-group">
+                    <label for="players-select">عدد اللاعبين</label>
+                    <select id="players-select" class="filter-select">
+                        <option value="">الكل</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="age-select">العمر المناسب</label>
+                    <select id="age-select" class="filter-select">
+                        <option value="">الكل</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="duration-select">مدة اللعبة</label>
+                    <select id="duration-select" class="filter-select">
+                        <option value="">الكل</option>
+                        <option value="short">سريعة (أقل من 30 د)</option>
+                        <option value="medium">متوسطة (30-90 د)</option>
+                        <option value="long">طويلة (أكثر من 90 د)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="difficulty-select">مستوى الصعوبة</label>
+                    <select id="difficulty-select" class="filter-select">
+                        <option value="">الكل</option>
+                        <option value="easy">سهل</option>
+                        <option value="medium">متوسط</option>
+                        <option value="hard">صعب</option>
+                    </select>
+                </div>
+
+                <button id="reset-filters-btn" class="reset-filters-btn">
+                    إعادة تعيين الفلاتر
+                </button>
+            </div>
+        </aside>
+
+        <!-- شبكة الألعاب -->
+        <main id="game-library-grid" class="game-grid"></main>
+    </div>
+
+    <!-- الترقيم -->
+    <div id="pagination-container" class="pagination-container"></div>
+
+    <!-- نافذة تفاصيل اللعبة -->
+    <div id="game-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="close-button">&times;</button>
+
+            <img id="modal-img" src="" alt="غلاف اللعبة">
+            <h2 id="modal-title"></h2>
+
+            <div class="game-stats">
+                <span id="modal-players"></span>
+                <span id="modal-time"></span>
+                <span id="modal-age"></span>
+                <span id="modal-difficulty"></span>
+            </div>
+
+            <div id="modal-tags" class="modal-tags-container"></div>
+
+            <h3>فكرة اللعبة</h3>
+            <p id="modal-description"></p>
+
+            <div id="rules-section">
+                <h3>طريقة اللعب</h3>
+                <p id="modal-rules"></p>
+            </div>
+
+            <div class="modal-actions">
+                <a id="modal-video-link" href="#" target="_blank" class="secondary-button">
+                    🎥 شرح فيديو
+                </a>
+                <a id="modal-guide-link" href="#" target="_blank" class="secondary-button">
+                    📘 شرح مكتوب
+                </a>
+                <a id="modal-play-link" href="#" target="_blank" class="play-button">
+                    العب الآن!
+                </a>
+
+                <button id="similar-games-btn" class="secondary-button">
+                    🎯 اقترح 3 ألعاب مشابهة
+                </button>
+
+                <button id="modal-share-button" class="share-button-modal"></button>
+            </div>
+
+            <!-- قسم الألعاب المشابهة -->
+            <div id="similar-games-section" class="similar-games-section" style="display: none;">
+                <h3>ألعاب مشابهة مقترحة</h3>
+                <p id="similar-games-description" class="similar-games-description">
+                    هذه الألعاب لها نفس مدة اللعب ومستوى الصعوبة تقريبًا.
+                </p>
+
+                <ul id="similar-games-list" class="similar-games-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="scriptBG.js"></script>
+</body>
+</html>
